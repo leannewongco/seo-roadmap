@@ -43,6 +43,7 @@
   .btn:hover { background: #f4f4f2; }
   .btn.primary { background: #1D9E75; border-color: #1D9E75; color: #fff; }
   .btn.primary:hover { background: #0F6E56; }
+  .call-pill { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; font-size: 12px; font-weight: 600; color: #0F6E56; background: #E1F5EE; border: 1px solid #9FE1CB; border-radius: 20px; padding: 3px 10px; }
 </style>
 </head>
 <body>
@@ -72,7 +73,8 @@ const weeks = [
   {
     label: "Week 1",
     title: "SEO strategy & personalized audit",
-    desc: "Kick off with a strategy brainstorm and focus areas that move the needle. You'll receive a personalized SEO audit and a list of priority fixes to implement."
+    desc: "Kick off with a strategy brainstorm and focus areas that move the needle. You'll receive a personalized SEO audit and a list of priority fixes to implement.",
+    call: "April 3"
   },
   {
     label: "Week 2",
@@ -82,7 +84,8 @@ const weeks = [
   {
     label: "Weeks 3–4",
     title: "On-page SEO & content quality",
-    desc: "Review your most important pages — homepage, about, and service pages — improving keyword targeting, on-page SEO, and content quality to drive traffic and leads."
+    desc: "Review your most important pages — homepage, about, and service pages — improving keyword targeting, on-page SEO, and content quality to drive traffic and leads.",
+    call: "April 17"
   },
   {
     label: "Week 5",
@@ -92,7 +95,8 @@ const weeks = [
   {
     label: "Week 6",
     title: "EEAT & trust signals",
-    desc: "Understand and apply the trust signals Google looks for: Experience, Expertise, Authority, and Trust — tailored to your niche and website."
+    desc: "Understand and apply the trust signals Google looks for: Experience, Expertise, Authority, and Trust — tailored to your niche and website.",
+    call: "May 8"
   },
   {
     label: "Week 7",
@@ -102,7 +106,8 @@ const weeks = [
   {
     label: "Week 8",
     title: "Wrap-up & growth plan",
-    desc: "Conclude the coaching project, review progress, and make sure you know how to continuously grow and maintain your rankings going forward."
+    desc: "Conclude the coaching project, review progress, and make sure you know how to continuously grow and maintain your rankings going forward.",
+    call: "May 22"
   }
 ];
 
@@ -168,6 +173,13 @@ function render() {
     body.appendChild(top);
     body.appendChild(title);
     body.appendChild(desc);
+
+    if (w.call) {
+      const callPill = document.createElement('div');
+      callPill.className = 'call-pill';
+      callPill.innerHTML = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="flex-shrink:0"><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><line x1="4" y1="1" x2="4" y2="3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="8" y1="1" x2="8" y2="3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="1" y1="5" x2="11" y2="5" stroke="currentColor" stroke-width="1.2"/></svg> Coaching call &middot; ${w.call}`;
+      body.appendChild(callPill);
+    }
     card.appendChild(left);
     card.appendChild(body);
     tl.appendChild(card);

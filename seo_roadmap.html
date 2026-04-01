@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEO Coaching Roadmap</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #111; min-height: 100vh; }
+  .container { padding: 1.5rem 1.25rem 2.5rem; max-width: 700px; margin: 0 auto; }
+  .header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 10px; }
+  .header-left h2 { font-size: 18px; font-weight: 600; color: #111; }
+  .header-left p { font-size: 13px; color: #666; margin-top: 3px; }
+  .progress-pill { background: #f4f4f2; border: 1px solid #e0e0dc; border-radius: 20px; padding: 5px 14px; font-size: 13px; color: #666; white-space: nowrap; }
+  .progress-pill span { font-weight: 600; color: #111; }
+  .progress-bar-wrap { background: #f0f0ee; border-radius: 4px; height: 6px; margin-bottom: 1.75rem; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: #1D9E75; border-radius: 4px; transition: width 0.4s ease; }
+  .week-card { display: flex; gap: 14px; margin-bottom: 10px; cursor: pointer; }
+  .week-card:last-child { margin-bottom: 0; }
+  .left-col { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 36px; }
+  .check-circle { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #d0d0cc; display: flex; align-items: center; justify-content: center; background: #fff; transition: all 0.2s; flex-shrink: 0; }
+  .check-circle.done { background: #1D9E75; border-color: #1D9E75; }
+  .check-circle.active { border-color: #1D9E75; background: #fff; }
+  .check-circle svg { display: none; }
+  .check-circle.done svg { display: block; }
+  .connector { flex: 1; width: 2px; background: #e0e0dc; margin: 4px 0; min-height: 14px; }
+  .connector.done { background: #1D9E75; }
+  .card-body { flex: 1; background: #fff; border: 1px solid #e0e0dc; border-radius: 12px; padding: 13px 15px; transition: border-color 0.2s, background 0.2s; }
+  .card-body.active { border-color: #1D9E75; box-shadow: 0 0 0 3px rgba(29,158,117,0.1); }
+  .card-body.done { background: #f7f7f5; border-color: #e0e0dc; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; }
+  .week-label { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: #888; text-transform: uppercase; }
+  .week-label.active { color: #1D9E75; }
+  .badge { font-size: 11px; padding: 2px 9px; border-radius: 10px; font-weight: 600; }
+  .badge-done { background: #E1F5EE; color: #0F6E56; }
+  .badge-active { background: #E1F5EE; color: #0F6E56; border: 1px solid #5DCAA5; }
+  .badge-upcoming { background: #f0f0ee; color: #aaa; }
+  .card-title { font-size: 15px; font-weight: 600; color: #111; margin-top: 4px; }
+  .card-body.done .card-title { color: #888; }
+  .card-desc { font-size: 13px; color: #666; line-height: 1.6; margin-top: 5px; }
+  .actions { margin-top: 1.5rem; display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { font-size: 13px; padding: 7px 15px; border-radius: 8px; border: 1px solid #d0d0cc; background: #fff; color: #333; cursor: pointer; transition: background 0.15s; font-family: inherit; }
+  .btn:hover { background: #f4f4f2; }
+  .btn.primary { background: #1D9E75; border-color: #1D9E75; color: #fff; }
+  .btn.primary:hover { background: #0F6E56; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-left">
+      <h2>SEO Coaching Roadmap</h2>
+      <p>8-week program &middot; Track your progress below</p>
+    </div>
+    <div class="progress-pill">Week <span id="current-week-label">1</span> of 8</div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-fill" style="width: 0%"></div>
+  </div>
+
+  <div id="timeline"></div>
+
+  <div class="actions">
+    <button class="btn" onclick="markPrev()">&larr; Mark previous complete</button>
+    <button class="btn primary" onclick="markNext()">Mark current complete &rarr;</button>
+  </div>
+</div>
+
+<script>
+const weeks = [
+  {
+    label: "Week 1",
+    title: "SEO strategy & personalized audit",
+    desc: "Kick off with a strategy brainstorm and focus areas that move the needle. You'll receive a personalized SEO audit and a list of priority fixes to implement."
+  },
+  {
+    label: "Week 2",
+    title: "Keyword research",
+    desc: "Learn how to find the best keywords to rank for, plus a curated keyword list specific to your niche and business."
+  },
+  {
+    label: "Weeks 3–4",
+    title: "On-page SEO & content quality",
+    desc: "Review your most important pages — homepage, about, and service pages — improving keyword targeting, on-page SEO, and content quality to drive traffic and leads."
+  },
+  {
+    label: "Week 5",
+    title: "Blogging & SEO-optimized content",
+    desc: "Learn how blogging works and how to create SEO-optimized posts that attract consistent Google traffic to your website."
+  },
+  {
+    label: "Week 6",
+    title: "EEAT & trust signals",
+    desc: "Understand and apply the trust signals Google looks for: Experience, Expertise, Authority, and Trust — tailored to your niche and website."
+  },
+  {
+    label: "Week 7",
+    title: "Link building",
+    desc: "Learn how to build high-quality backlinks that help your site rank at the top of Google, plus a link-building plan specific to your niche."
+  },
+  {
+    label: "Week 8",
+    title: "Wrap-up & growth plan",
+    desc: "Conclude the coaching project, review progress, and make sure you know how to continuously grow and maintain your rankings going forward."
+  }
+];
+
+let completed = parseInt(localStorage.getItem('seo_completed') || '0');
+
+function save() { try { localStorage.setItem('seo_completed', completed); } catch(e) {} }
+
+function render() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  weeks.forEach((w, i) => {
+    const isDone = i < completed;
+    const isActive = i === completed;
+    const isLast = i === weeks.length - 1;
+
+    const card = document.createElement('div');
+    card.className = 'week-card';
+    card.onclick = () => {
+      if (isDone) completed = i;
+      else if (isActive) completed = i + 1;
+      else completed = i;
+      clamp(); save(); render();
+    };
+
+    const left = document.createElement('div');
+    left.className = 'left-col';
+
+    const circle = document.createElement('div');
+    circle.className = 'check-circle' + (isDone ? ' done' : isActive ? ' active' : '');
+    circle.innerHTML = isDone
+      ? `<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><polyline points="2,7 6,11 12,3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      : '';
+    left.appendChild(circle);
+
+    if (!isLast) {
+      const conn = document.createElement('div');
+      conn.className = 'connector' + (isDone ? ' done' : '');
+      left.appendChild(conn);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'card-body' + (isActive ? ' active' : isDone ? ' done' : '');
+
+    const top = document.createElement('div');
+    top.className = 'card-top';
+    const lbl = document.createElement('span');
+    lbl.className = 'week-label' + (isActive ? ' active' : '');
+    lbl.textContent = w.label;
+    const badge = document.createElement('span');
+    badge.className = 'badge ' + (isDone ? 'badge-done' : isActive ? 'badge-active' : 'badge-upcoming');
+    badge.textContent = isDone ? 'Complete' : isActive ? 'Up next' : 'Upcoming';
+    top.appendChild(lbl);
+    top.appendChild(badge);
+
+    const title = document.createElement('div');
+    title.className = 'card-title';
+    title.textContent = w.title;
+
+    const desc = document.createElement('div');
+    desc.className = 'card-desc';
+    desc.textContent = w.desc;
+
+    body.appendChild(top);
+    body.appendChild(title);
+    body.appendChild(desc);
+    card.appendChild(left);
+    card.appendChild(body);
+    tl.appendChild(card);
+  });
+
+  const pct = Math.round((completed / weeks.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('current-week-label').textContent = Math.min(completed + 1, weeks.length);
+}
+
+function clamp() { if (completed < 0) completed = 0; if (completed > weeks.length) completed = weeks.length; }
+function markNext() { if (completed < weeks.length) { completed++; save(); render(); } }
+function markPrev() { if (completed > 0) { completed--; save(); render(); } }
+
+render();
+</script>
+</body>
+</html>
